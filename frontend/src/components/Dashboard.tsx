@@ -9,6 +9,11 @@ const PROPERTIES = [
   { id: 'prop-005', name: 'Urban Loft Modern' }
 ];
 
+const isSupportedMonth = (value: string) => {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(value);
+  return match !== null && Number(match[1]) >= 2000 && Number(match[1]) <= 2100;
+};
+
 const Dashboard: React.FC = () => {
   const [selectedProperty, setSelectedProperty] = useState('prop-001');
   const [selectedMonth, setSelectedMonth] = useState('2024-03');
@@ -34,7 +39,7 @@ const Dashboard: React.FC = () => {
                 <input
                   type="month"
                   value={selectedMonth}
-                  onChange={(e) => e.target.value && setSelectedMonth(e.target.value)}
+                  onChange={(e) => isSupportedMonth(e.target.value) && setSelectedMonth(e.target.value)}
                   className="block w-full sm:w-auto px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm"
                 />
               </div>

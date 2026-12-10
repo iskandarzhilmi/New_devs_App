@@ -1,5 +1,6 @@
 import asyncio
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.engine import make_url
 import logging
 from ..config import settings
 
@@ -9,12 +10,18 @@ class DatabasePool:
     def __init__(self):
         self.engine = None
         self.session_factory = None
-        
+        self._init_lock = asyncio.Lock()
+
+    async def ensure_initialized(self):
+        async with self._init_lock:
+            if not self.session_factory:
+                await self.initialize()
+
     async def initialize(self):
         """Initialize database connection pool"""
         try:
             # Create async engine with connection pooling
-            database_url = settings.database_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+            database_url = make_url(settings.database_url).set(drivername="postgresql+asyncpg")
 
             self.engine = create_async_engine(
                 database_url,

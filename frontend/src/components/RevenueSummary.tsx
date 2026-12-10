@@ -64,7 +64,7 @@ export const RevenueSummary: React.FC<RevenueSummaryProps> = ({ propertyId = 'pr
     if (!data) return null;
 
     const [wholePart, centsPart = '00'] = data.total_revenue.split('.');
-    const displayTotal = `${Number(wholePart).toLocaleString()}.${centsPart.padEnd(2, '0')}`;
+    const displayTotal = `${Number(wholePart).toLocaleString('en-US')}.${centsPart.padEnd(2, '0')}`;
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">

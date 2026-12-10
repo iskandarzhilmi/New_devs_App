@@ -35,8 +35,7 @@ async def calculate_total_revenue(property_id: str, tenant_id: str, year: int, m
     from app.core.database_pool import db_pool
     from sqlalchemy import text
 
-    if not db_pool.session_factory:
-        await db_pool.initialize()
+    await db_pool.ensure_initialized()
 
     query = text("""
         SELECT
