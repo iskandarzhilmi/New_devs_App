@@ -2,8 +2,8 @@
 
 ## What I fixed
 
-1. The dashboard wasn't reading the database. The DB pool read settings that don't exist (`supabase_db_*`), used `QueuePool` (which doesn't work with an async engine), and `greenlet` wasn't installed. Any error was caught and replaced with hard-coded mock totals. It now uses `DATABASE_URL`, connects once, and errors show up as errors.
-2. Ocean saw another company's revenue. The cache key was `revenue:{property_id}`, and both companies have a `prop-001`. The key is now `revenue:v2:{tenant}:{property}:{year}:{month}`. Unknown users no longer fall back to Sunset's tenant.
+1. The dashboard wasn't reading the database. The DB pool read settings that don't exist (`supabase_db_*`), used `QueuePool` (which doesn't work with an async engine), and `greenlet` wasn't installed. Any error was caught and replaced with hard-coded mock totals. It now uses `DATABASE_URL`, and errors show up as errors.
+2. Ocean saw another company's revenue. The cache key was `revenue:{property_id}`, and both companies have a `prop-001`. The key is now `revenue:v2:{tenant}:{property}:{year}:{month}`.
 3. Sunset's March total was wrong. There was no month filter. The month now starts and ends in each property's own time zone, so a booking at 23:30 UTC on 29 Feb counts as 1 March in Paris.
 4. Totals were a few cents off. The backend turned the total into a float and React rounded it again. It's now Decimal end to end, rounded once to 2 decimals and sent as a string.
 
